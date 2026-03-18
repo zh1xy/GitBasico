@@ -8,8 +8,7 @@ public class Hello {
 
     public static void escreverHelloWorld() {
 
-        System.out.println("Hallo Welt!");
+        System.out.println("Hello World");
 
     }
-
 }
