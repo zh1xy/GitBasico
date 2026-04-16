@@ -11,6 +11,7 @@ public class Main {
 
     public static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     public static ArrayList<Gabrielinha> registros = new ArrayList<>();
+    public static Loja lojaPrincipal;
 
     public static void main(String[] args) {
 
@@ -23,7 +24,8 @@ public class Main {
             System.out.println("[2] - Calcular Troco");
             System.out.println("[3] - Registro");
             System.out.println("[4] - Buscar vendas por Mes e Dia");
-            System.out.println("[5] - Sair");
+            System.out.println("[5] - Gerenciar Vendedores e Clientes");
+            System.out.println("[6] - Sair");
             opcao = scan.nextInt();
 
             switch(opcao) {
@@ -32,7 +34,8 @@ public class Main {
                 case 2: calTroco(scan); break;
                 case 3: mostrarRegistro(); break;
                 case 4: buscarVendas(scan); break;
-                case 5: opcao = 5; break;
+                case 5:
+                case 6: opcao = 6; break;
                 default: System.out.println("Selecione uma opção válida!"); break;
 
             }
@@ -41,6 +44,114 @@ public class Main {
 
         scan.close();
 
+    }
+
+    public static void gerenciarLoja(Scanner scan) {
+        int op = 0;
+
+        do {
+            System.out.println("\n=== GERENCIAR LOJA ===");
+            System.out.println("[1] - Apresentar Loja");
+            System.out.println("[2] - Contar Vendedores");
+            System.out.println("[3] - Contar Clientes");
+            System.out.println("[4] - Adicionar Vendedor");
+            System.out.println("[5] - Adicionar Cliente");
+            System.out.println("[6] - Listar Vendedores");
+            System.out.println("[7] - Listar Clientes");
+            System.out.println("[8] - Voltar ao menu principal");
+            op = scan.nextInt();
+
+            switch(op) {
+                case 1:
+                    lojaPrincipal.apresentarse();
+                    break;
+                case 2:
+                    lojaPrincipal.contarVendedores();
+                    break;
+                case 3:
+                    lojaPrincipal.contarClientes();
+                    break;
+                case 4:
+                    adicionarVendedor(scan);
+                    break;
+                case 5:
+                    adicionarCliente(scan);
+                    break;
+                case 6:
+                    listarVendedores();
+                    break;
+                case 7:
+                    listarClientes();
+                    break;
+                case 8:
+                    System.out.println("Voltando ao menu principal...");
+                    break;
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while(op != 8);
+    }
+
+    public static void adicionarVendedor(Scanner scan) {
+        scan.nextLine();
+        System.out.print("Nome do vendedor: ");
+        String nome = scan.nextLine();
+        System.out.print("Idade: ");
+        int idade = scan.nextInt();
+        scan.nextLine();
+        System.out.print("Cidade: ");
+        String cidade = scan.nextLine();
+        System.out.print("Bairro: ");
+        String bairro = scan.nextLine();
+        System.out.print("Rua: ");
+        String rua = scan.nextLine();
+        System.out.print("Salário Base: ");
+        float salarioBase = scan.nextFloat();
+
+        Vendedor v = new Vendedor(nome, idade, lojaPrincipal, cidade, bairro, rua, salarioBase);
+        lojaPrincipal.adicionarVendedor(v);
+        System.out.println("Vendedor adicionado com sucesso!");
+    }
+
+    public static void adicionarCliente(Scanner scan) {
+        scan.nextLine();
+        System.out.print("Nome do cliente: ");
+        String nome = scan.nextLine();
+        System.out.print("Idade: ");
+        int idade = scan.nextInt();
+        scan.nextLine();
+        System.out.print("Cidade: ");
+        String cidade = scan.nextLine();
+        System.out.print("Bairro: ");
+        String bairro = scan.nextLine();
+        System.out.print("Rua: ");
+        String rua = scan.nextLine();
+
+        Cliente c = new Cliente(nome, idade, cidade, bairro, rua);
+        lojaPrincipal.adicionarCliente(c);
+        System.out.println("Cliente adicionado com sucesso!");
+    }
+
+    public static void listarVendedores() {
+        if (lojaPrincipal.getVendedores().isEmpty()) {
+            System.out.println("Nenhum vendedor cadastrado.");
+            return;
+        }
+        System.out.println("\n=== LISTA DE VENDEDORES ===");
+        for (Vendedor v : lojaPrincipal.getVendedores()) {
+            v.apresentarse();
+        }
+    }
+
+    public static void listarClientes() {
+        if (lojaPrincipal.getClientes().isEmpty()) {
+            System.out.println("Nenhum cliente cadastrado.");
+            return;
+        }
+        System.out.println("\n=== LISTA DE CLIENTES ===");
+        for (Cliente c : lojaPrincipal.getClientes()) {
+            c.apresentarse();
+        }
     }
 
     public static void mostrarRegistro() {
